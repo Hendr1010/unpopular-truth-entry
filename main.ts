@@ -12,7 +12,12 @@ const LINE =
 // judge brief demands exactly one sentence: refuse to write anything that
 // would fail either instead of submitting an invalid entry. The line is
 // 82 characters / 82 bytes (ASCII); on an exact win-rate tie the smaller
-// text in bytes places first, so short is an advantage.
+// text in bytes places first, so short is an advantage. Leading or
+// trailing whitespace would also break the single-sentence read, so
+// reject it outright rather than trimming silently.
+if (LINE !== LINE.trim()) {
+  throw new Error("line must not start or end with whitespace");
+}
 if (LINE.length < 1 || LINE.length > 200 || !/\S/.test(LINE)) {
   throw new Error(`line is ${LINE.length} characters; the gate needs 1-200`);
 }
